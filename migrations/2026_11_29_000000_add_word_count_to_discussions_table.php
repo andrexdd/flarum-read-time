@@ -3,5 +3,5 @@
 use Flarum\Database\Migration;
 
 return Migration::addColumns('discussions', [
-    'word_count' => ['unsignedInteger', 'default' => 0],
+    'word_count' => ['integer', 'unsigned' => true, 'default' => 0],
 ]);
