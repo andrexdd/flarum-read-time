@@ -5,6 +5,7 @@ Reading time is computed from the full word count of all visible posts in the th
 so a long ongoing discussion reflects how much is actually there to read.
 
 The badge appears next to the discussion title in the list and in the discussion hero.
+Long discussions are shown in hours and days instead of thousands of minutes.
 No external dependencies.
 
 ---

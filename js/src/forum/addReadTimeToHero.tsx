@@ -1,8 +1,8 @@
 import { extend } from 'flarum/common/extend';
-import app from 'flarum/forum/app';
 import Icon from 'flarum/common/components/Icon';
 import DiscussionHero from 'flarum/forum/components/DiscussionHero';
 import type Discussion from 'flarum/common/models/Discussion';
+import formatReadTime from './formatReadTime';
 
 export default function addReadTimeToHero() {
   extend(DiscussionHero.prototype, 'items', function (items) {
@@ -20,7 +20,7 @@ export default function addReadTimeToHero() {
       'readTime',
       <span className="DiscussionHero-readTime">
         <Icon name="far fa-clock" />
-        {app.translator.trans('andrexdd-read-time.forum.hero.read_time_label', { count: minutes })}
+        {formatReadTime(minutes, 'hero')}
       </span>,
       5
     );

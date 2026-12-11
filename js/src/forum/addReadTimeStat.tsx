@@ -1,8 +1,8 @@
 import { extend } from 'flarum/common/extend';
-import app from 'flarum/forum/app';
 import Icon from 'flarum/common/components/Icon';
 import DiscussionListItem from 'flarum/forum/components/DiscussionListItem';
 import type Discussion from 'flarum/common/models/Discussion';
+import formatReadTime from './formatReadTime';
 
 export default function addReadTimeStat() {
   extend(DiscussionListItem.prototype, 'statsItems', function (items) {
@@ -21,7 +21,7 @@ export default function addReadTimeStat() {
       <span className="DiscussionListItem-stat DiscussionListItem-readTime">
         <Icon name="far fa-clock" />
         <span className="DiscussionListItem-stat-label">
-          {app.translator.trans('andrexdd-read-time.forum.discussion_list.read_time_label', { count: minutes })}
+          {formatReadTime(minutes, 'discussion_list')}
         </span>
       </span>,
       60
